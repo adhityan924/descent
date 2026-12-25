@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Descent | Neural network lab</title>
+<link rel="stylesheet" href="style.css?v=23">
+<link rel="icon" href="mark.svg">
+<script type="module" src="app.js?v=23"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><img src="mark.svg" alt="">Descent</div>
+  <nav aria-label="Experiment"><button id="training" aria-current="page">Training</button><button id="evaluation">Evaluation</button></nav>
+  <button id="method"><i data-icon="book"></i>Method</button>
+</div></header>
+<div class="wrap" id="status" role="status">Loading experiment…</div>
+<main class="wrap" hidden>
+  <div class="intro">
+    <div><h1 id="title">Loss landscape</h1>
+      <div class="subtitle"><i data-icon="database"></i>UCI Wine <span>178 samples</span><span>3 classes</span></div>
+    </div>
+    <div class="switch" id="optimizer" role="group" aria-label="Optimizer">
+      <button aria-pressed="false">Gradient descent</button><button aria-pressed="true">Momentum</button>
+    </div>
+  </div>
+  <section id="lab">
+    <article class="stage">
+      <div class="scene">
+        <div class="view">
+          <div class="scale"><strong>Training loss</strong><div><span id="low"></span><b></b><span id="high"></span></div></div>
+          <div class="camera"><div class="switch" id="mode" role="group" aria-label="Projection">
+            <button aria-pressed="true">3D</button><button aria-pressed="false">2D</button></div>
+            <button class="square" id="reset" title="Reset view" aria-label="Reset view"><i data-icon="reset"></i></button>
+          </div>
+        </div>
+        <canvas id="terrain" tabindex="0" role="img" aria-label="Projected training path. Drag or use arrow keys to rotate."></canvas>
+        <div class="caption"><span><i data-icon="route"></i>Projected path</span><span id="hint"><i data-icon="move"></i>Drag to rotate</span></div>
+      </div>
+      <div class="player">
+        <button class="square" id="rewind" aria-label="Restart at epoch zero"><i data-icon="rewind"></i></button>
+        <button id="play" aria-label="Play training"><i data-icon="play"></i></button>
+        <div class="timeline"><label for="epoch">Epoch <strong id="step"></strong> / 100</label><input id="epoch" aria-label="Epoch" type="range" min="0" max="100" value="24"></div>
+        <select id="rate" aria-label="Playback speed"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+      </div>
+    </article>
+    <aside>
+      <article class="metrics">
+        <div class="row"><h2>Learning curves</h2>
+          <div class="switch" id="metric" role="group" aria-label="Metric"><button aria-pressed="true">Loss</button><button aria-pressed="false">Accuracy</button></div>
+        </div>
+        <div class="numbers">
+          <div><span>Training</span><strong id="fit"></strong></div>
+          <div><span>Validation</span><strong id="val"></strong></div>
+        </div>
+        <div id="curve" role="img" aria-label="Training and validation across 100 epochs"></div>
+      </article>
+      <article class="network">
+        <div class="row"><h2>Network architecture</h2><span>139 parameters</span></div>
+        <svg id="nodes" role="img" aria-label="13 inputs connected to 8 tanh neurons and 3 softmax outputs"></svg>
+        <div class="row details"><span>Learning rate <b id="lr"></b></span><span id="coefficient"></span></div>
+      </article>
+    </aside>
+  </section>
+  <section id="report" hidden></section>
+  <footer><span id="summary"></span><button id="next">View evaluation</button></footer>
+</main>
+<dialog id="notes">
+  <form method="dialog"><button class="square" aria-label="Close"><i data-icon="close"></i></button></form>
+  <h2>How to read this experiment</h2>
+  <p>Can a neural network identify a wine cultivar from 13 chemical measurements? Each epoch is one pass over the training set. Lower cross-entropy means less error. Accuracy is the fraction classified correctly.</p>
+  <h3>Same start, different updates</h3>
+  <p id="sample"></p>
+  <p>Gradient descent follows the current slope. Momentum also carries part of the previous update forward. Switch methods at the same epoch and compare validation loss. Evaluation uses a separate test set only at epoch 100.</p>
+  <h3>A slice through 139 parameters</h3>
+  <p>The surface shows training loss on a plane through the starting weights. The first direction points to the end of the momentum run. The second captures a perpendicular deviation. Height and color use a square root scale to reveal the valley. The path is projected onto that plane. The curves use the actual weights, so loss can differ from the height beneath the marker.</p>
+  <p>Recorded locally with a Python implementation of backpropagation. <a href="https://doi.org/10.24432/C5PC7J" target="_blank" rel="noopener">UCI Wine dataset</a> by S. Aeberhard and M. Forina, CC BY 4.0.</p>
+</dialog>
+</body></html>
